@@ -1,0 +1,327 @@
+/*
+  Desafío 1 - Sistema de mensajería
+  Objetivo: resolver el layout con Flexbox y respetar desktop-mockup + guide-style.
+*/
+
+:root {
+  --white: #fff;
+  --platinum: #e8ebe4;
+  --gray: #bec1bb;
+  --blue-bell: #a491d2;
+  --soap: #cdc3e6;
+  --pale-lavender: #d4dcff;
+  --dark-jungle: #1b1f21;
+  --outer-space: #444749;
+  --old-silver: #828485;
+
+  --font-title: "Roboto", Arial, sans-serif;
+  --font-body: "Open Sans", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--dark-jungle);
+  background-color: var(--white);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* 1) Primera gran división: columna de contactos + sección principal con Flexbox */
+.messaging-app {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--platinum);
+}
+
+/* Columna fija, como sugiere el enunciado: flex sin grow ni shrink, solo basis */
+.sidebar {
+  flex: 0 0 280px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border-right: 1px solid var(--gray);
+}
+
+/* 6) Estado del usuario: imagen + textos + íconos, alineados con Flexbox */
+.user-status {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.85rem;
+  border-bottom: 1px solid var(--gray);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.user-info h2 {
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.user-info p {
+  margin-top: 0.125rem;
+  font-size: 10px;
+  color: var(--old-silver);
+}
+
+.menu-icons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.menu-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--old-silver);
+  text-decoration: none;
+}
+
+.menu-icons a:hover,
+.menu-icons a:focus-visible {
+  color: var(--blue-bell);
+}
+
+.icon {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: currentColor;
+}
+
+.icon--message {
+  width: 21px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+}
+
+.icon--message::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: -6px;
+  width: 7px;
+  height: 7px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  background-color: var(--white);
+  transform: skew(-18deg);
+}
+
+.icon--menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 22px;
+  height: 2px;
+  background-color: currentColor;
+  box-shadow: 0 7px 0 currentColor, 0 14px 0 currentColor;
+}
+
+.avatar {
+  width: 51px;
+  height: 51px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--platinum);
+}
+
+.avatar--tiny {
+  width: 39px;
+  height: 39px;
+}
+
+/* 5) Botón Nuevo Chat centrado con Flexbox */
+.new-chat {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--gray);
+}
+
+.new-chat button {
+  min-width: 181px;
+  padding: 0.875rem 1.5rem;
+  border: 0;
+  background-color: var(--blue-bell);
+  color: var(--white);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.new-chat button:hover {
+  background-color: var(--soap);
+}
+
+.new-chat button:focus-visible {
+  outline: 3px solid var(--pale-lavender);
+  outline-offset: 3px;
+  background-color: var(--gray);
+}
+
+.new-chat button:active {
+  transform: scale(0.98);
+}
+
+/* 3) Lista vertical de contactos con Flexbox */
+.contacts {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* 4) Cada contacto usa Flexbox para imagen + último mensaje */
+.contact {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 2rem;
+  border-bottom: 1px solid var(--gray);
+  background-color: var(--white);
+}
+
+.contact__text {
+  min-width: 0;
+}
+
+.contact h3 {
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--dark-jungle);
+}
+
+.contact p {
+  margin-top: 0.125rem;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--outer-space);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 2) Sección principal: logo y textos centrados con Flexbox */
+.networking {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 3rem;
+  background-color: var(--platinum);
+}
+
+.networking__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 680px;
+}
+
+.networking__logo {
+  width: 250px;
+  margin-bottom: 2rem;
+}
+
+.networking h1 {
+  font-family: var(--font-title);
+  font-size: 45px;
+  line-height: 1.12;
+  color: var(--dark-jungle);
+}
+
+.networking p {
+  max-width: 620px;
+  margin-top: 0.55rem;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--outer-space);
+}
+
+.networking strong {
+  font-weight: 700;
+  color: var(--dark-jungle);
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    flex-basis: 260px;
+  }
+
+  .user-status,
+  .contact {
+    padding-inline: 1.25rem;
+  }
+
+  .networking h1 {
+    font-size: clamp(2rem, 6vw, 45px);
+  }
+}
+
+@media (max-width: 700px) {
+  .messaging-app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex: 0 0 auto;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--gray);
+  }
+
+  .new-chat {
+    min-height: 100px;
+  }
+
+  .contacts {
+    max-height: 42vh;
+  }
+
+  .networking {
+    min-height: 52vh;
+    padding: 2rem 1.25rem;
+  }
+
+  .networking__logo {
+    width: 180px;
+    margin-bottom: 1.5rem;
+  }
+}
